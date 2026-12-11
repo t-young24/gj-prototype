@@ -197,3 +197,11 @@ tr.picked td { background: var(--primary-50) !important; }
   .sns-preview { grid-template-columns: 1fr; }
   .bulk { margin-left: 0; }
 }
+
+/* ---------- 포스터 자동 검수 ---------- */
+.poster-check { font-size: 13px; padding: 10px 12px; border-radius: 6px; background: var(--bg-soft); line-height: 1.6; }
+.poster-check.ok { background: #f0fdf4; color: #166534; }
+.poster-check.warn { background: #fffbeb; color: #92400e; }
+.poster-check ul { margin: 4px 0 0; padding-left: 18px; }
+.poster-check .muted { display: block; }
+.modal .poster-check { margin: 10px 0 0; }

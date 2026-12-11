@@ -188,44 +188,7 @@ function pastBriefingData(list, entry) {
   return { open: list, head: entry.head, rest: others.slice(0, 4), urgent: others.filter((n) => dday(n).d >= 0).sort((a, b) => a.end - b.end).slice(0, 4), note: "", date: entry.date, count: entry.count };
 }
 
-// ---------------- 공고 포스터 카드 (자동 생성) ----------------
-// 공고 데이터로 템플릿에 글자를 넣어 그리므로 날짜·금액이 원문과 정확히 같아요.
-function wrapText(ctx, text, maxW) {
-  const lines = [];
-  let line = "";
-  for (const ch of text) {
-    if (ctx.measureText(line + ch).width > maxW && line) { lines.push(line); line = ch; } else line += ch;
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-function roundRect(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
-function drawCard(n, size = 1080) {
-  const c = document.createElement("canvas");
-  c.width = c.height = size;
-  const x = c.getContext("2d");
-  const g = x.createLinearGradient(0, 0, size, size);
-  g.addColorStop(0, "#f3f0ff"); g.addColorStop(0.5, "#fdf0f6"); g.addColorStop(1, "#fff3e8");
-  x.fillStyle = g; x.fillRect(0, 0, size, size);
-  const F = '"Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-  x.fillStyle = "#5b4ff5"; x.font = `800 40px ${F}`; x.fillText("GJ.INSIGHT", 80, 120);
-  x.fillStyle = "#8b8ba3"; x.font = `600 30px ${F}`; x.fillText(fmtFull(TODAY), 80, 170);
-  x.fillStyle = "#5b4ff5"; roundRect(x, 80, 230, 220, 60, 30); x.fill();
-  x.fillStyle = "#fff"; x.font = `700 30px ${F}`; x.fillText(n.cat, 110, 271);
-  x.fillStyle = "#15142b"; x.font = `800 68px ${F}`;
-  const lines = wrapText(x, n.title, size - 160).slice(0, 3);
-  lines.forEach((l, i) => x.fillText(l, 80, 390 + i * 88));
-  const y = 390 + lines.length * 88 + 50;
-  x.fillStyle = "#ffffff"; roundRect(x, 60, y - 10, size - 120, 300, 28); x.fill();
-  [["누가", n.target], ["뭘 받나", n.support], ["언제까지", fmt(n.endDate) + " 마감 (" + dday(n).text + ")"]].forEach(([k, v], i) => {
-    x.fillStyle = "#8b8ba3"; x.font = `700 32px ${F}`; x.fillText(k, 100, y + 60 + i * 90);
-    x.fillStyle = "#15142b"; x.font = `600 34px ${F}`;
-    x.fillText(wrapText(x, v, size - 420)[0], 290, y + 60 + i * 90);
-  });
-  x.fillStyle = "#8b8ba3"; x.font = `500 26px ${F}`;
-  x.fillText("AI 요약은 참고용입니다 · 신청 전 원문 확인 · 예시 데이터", 80, size - 70);
-  return c;
-}
+// 포스터 카드는 poster/poster.js (템플릿 설정: poster/poster-config.js) 에서 그려요.
 
 function parseHash() {
   const h = location.hash.replace(/^#/, "") || "/";

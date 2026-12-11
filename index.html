@@ -40,6 +40,7 @@
             <ul class="sub">
               <li><a href="#/briefing">오늘의 브리핑</a></li>
               <li><a href="#/briefing?tab=archive">지난 브리핑</a></li>
+              <li><a href="#/briefing?tab=kakao">카톡 주간 브리핑</a></li>
             </ul>
           </li>
           <li data-sec="diag">
@@ -47,14 +48,19 @@
             <ul class="sub">
               <li><a href="#/diag">3분 맞춤 진단</a></li>
               <li><a href="#/diag?tab=situation">상황별 공고</a></li>
+              <li><a href="#/diag?tab=qr">현장 QR</a></li>
             </ul>
           </li>
           <li data-sec="my">
             <a href="#/my">내 공고함</a>
             <ul class="sub">
               <li><a href="#/my">저장한 공고</a></li>
-              <li><a href="#/my?tab=profile">내 조건</a></li>
-              <li><a href="#/my?tab=alert">알림 설정</a></li>
+              <li><a href="#/my?tab=inbox">알림함</a></li>
+              <li><a href="#/my?tab=docs">서류 준비</a></li>
+              <li><a href="#/my?tab=history">지원 이력</a></li>
+              <li><a href="#/my?tab=reco">맞춤 추천</a></li>
+              <li><a href="#/my?tab=curation">큐레이션</a></li>
+              <li><a href="#/my?tab=settings">내 정보·설정</a></li>
             </ul>
           </li>
           <li data-sec="trend">
@@ -107,6 +113,9 @@
   <div id="toast" class="toast" role="status"></div>
 
   <script src="common.js"></script>
+  <script src="demo.js"></script>
+  <script src="poster/poster-config.js"></script>
+  <script src="poster/poster.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

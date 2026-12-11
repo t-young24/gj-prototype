@@ -409,7 +409,14 @@ function viewSns(params) {
           <div class="sns-preview">
             <div><img class="js-sns-img" alt="카드 이미지 미리보기" /></div>
             <div class="stack">
-              <label class="fld">캡션<textarea name="caption" rows="9">${esc(captionFor(sel))}</textarea></label>
+              <label class="fld">포스터 템플릿 <small>공고 분야에 맞춰 자동 선택돼요</small>
+                <select class="js-poster-tpl" data-id="${sel.id}">
+                  <option value="">자동 (${esc((POSTER.categoryMap[sel.cat] || {}).type || "행정·일반 공고")} 추천)</option>
+                  ${Object.entries(POSTER.templates).map(([k, t]) => `<option value="${k}" ${sel.poster === k ? "selected" : ""}>${k} · ${esc(t.name)}</option>`).join("")}
+                </select>
+              </label>
+              <div class="poster-check js-poster-check">자동 검수 중…</div>
+              <label class="fld">캡션<textarea name="caption" rows="7">${esc(captionFor(sel))}</textarea></label>
               <label class="fld">게시 예약 일시<input type="datetime-local" name="at" value="${fmtISO(tomorrow)}T08:00" required /></label>
               <label class="fld">채널<select name="ch"><option>인스타그램</option><option>카카오톡 채널</option><option>블로그</option></select></label>
             </div>
@@ -433,12 +440,13 @@ function viewSns(params) {
     </div>`,
     after: async () => {
       if (!sel) return;
-      try { await document.fonts.ready; } catch { /* 무시 */ }
-      const url = drawCard(sel).toDataURL("image/png");
+      const r = await POSTER.toDataURL(sel);
       const img = $(".js-sns-img");
-      if (img) img.src = url;
+      if (img) img.src = r.url;
       const a = $(".js-sns-download");
-      if (a) a.href = url;
+      if (a) a.href = r.url;
+      const chk = $(".js-poster-check");
+      if (chk) chk.outerHTML = posterCheckHTML(r);
     },
   };
 }
@@ -446,17 +454,24 @@ function captionFor(n) {
   return `📌 ${n.title}\n👤 ${n.target}\n💰 ${n.support}\n⏰ ${fmt(n.endDate)} 마감\n\n자세한 내용은 프로필 링크에서!\n#광주 #지원사업 #${n.cat.replace("·", "")} ${n.tags.map((t) => "#" + t).join(" ")}`;
 }
 
-// 카드 그리기(drawCard)는 common.js에 있어요 (고객 사이트 공고 상세에서도 사용).
+// 포스터 카드는 poster/poster.js 가 템플릿 위에 글자를 그려 만들어요 (고객 사이트 공고 상세와 같은 결과).
+// 자동 검수 결과: 글자 넘침 여부 + 원문과 같은 데이터로 그렸는지 안내
+function posterCheckHTML(r) {
+  return `<div class="poster-check ${r.warnings.length ? "warn" : "ok"}">
+    <b>${r.warnings.length ? "⚠ 자동 검수: 확인 필요" : "✅ 자동 검수 통과"}</b> · 템플릿 ${r.key} (${esc(r.name)})
+    ${r.warnings.length ? `<ul>${r.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : `<span class="muted">글자 넘침 없음 · 날짜·금액은 공고 데이터 그대로</span>`}
+  </div>`;
+}
 async function cardModal(id, insta = false) {
   const n = NOTICES.find((x) => x.id === +id);
   if (!n) return;
-  try { await document.fonts.ready; } catch { /* 무시 */ }
-  const url = drawCard(n).toDataURL("image/png");
+  const r = await POSTER.toDataURL(n);
+  const url = r.url;
   openModal(insta
     ? `<h2>📷 인스타 게시 미리보기</h2><p class="muted">공고 DB → 카드 이미지 자동 생성 → 담당자 확인 → 게시</p>
        <div class="phone"><div class="ig-head"><span class="av">GJ</span>gj.insight</div><img src="${url}" alt="카드 이미지" /><div class="ig-cap">${esc(captionFor(n)).replace(/\n/g, "<br />")}</div></div>
        <div class="modal-actions" style="justify-content:center"><a class="btn btn-primary btn-sm" href="#/sns?id=${n.id}">게시 예약하러 가기</a><a class="btn btn-ghost btn-sm" href="${url}" download="GJ_card_${n.id}.png">이미지 저장</a></div>`
-    : `<h2>🖼 카드 이미지</h2><p class="muted">글자는 템플릿으로 넣어 날짜·금액이 정확해요.</p>
+    : `<h2>🖼 포스터 카드</h2><p class="muted">템플릿 배경 위에 공고 데이터로 글자를 넣어 날짜·금액이 원문과 같아요.</p>${posterCheckHTML(r)}
        <img class="canvas-preview" src="${url}" alt="카드 이미지 미리보기" />
        <div class="modal-actions"><a class="btn btn-primary btn-sm" href="${url}" download="GJ_card_${n.id}.png">⬇ PNG 다운로드</a><button class="btn btn-ghost btn-sm" data-insta="${n.id}">📷 인스타 미리보기</button><a class="btn btn-ghost btn-sm" href="#/sns?id=${n.id}">게시 예약</a></div>`);
 }
@@ -678,6 +693,13 @@ document.addEventListener("click", (e) => {
 
 document.addEventListener("change", (e) => {
   const t = e.target;
+  if (t.matches(".js-poster-tpl")) {
+    const id = +t.dataset.id;
+    savePatch(id, { poster: t.value || null });
+    logAction(`공고 #${id} 포스터 템플릿 → ${t.value || "자동"}`);
+    toast(`포스터 템플릿을 ${t.value ? t.value + "번으로" : "자동 선택으로"} 바꿨어요. 고객 사이트에도 반영돼요`);
+    return route(true);
+  }
   if (t.matches(".js-check-all")) { $$(".js-row-check").forEach((c) => (c.checked = t.checked)); return; }
   if (t.matches("[data-src-toggle]")) {
     const src = loadSources();
