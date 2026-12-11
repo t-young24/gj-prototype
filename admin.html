@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GJ Insight 관리자</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="adm">
+  <!-- 관리자 로그인 -->
+  <section id="admLogin" class="adm-login hidden">
+    <form class="adm-login-box js-adm-login" autocomplete="off">
+      <div class="adm-login-logo"><span class="logo logo-sm"><span class="logo-mark"></span><span>GJ</span><span class="logo-accent">.INSIGHT</span></span><span class="adm-badge">ADMIN</span></div>
+      <h1>관리자 로그인</h1>
+      <p class="muted">GJ Insight 운영 담당자 전용 페이지입니다.</p>
+      <label>아이디<input name="id" value="admin" required /></label>
+      <label>비밀번호<input type="password" name="pw" value="admin" required /></label>
+      <button type="submit" class="btn btn-primary">로그인</button>
+      <p class="notice-txt">프로토타입: 아무 값이나 입력해도 로그인돼요.</p>
+      <a href="index.html" class="adm-back">← 고객 사이트로</a>
+    </form>
+  </section>
+
+  <!-- 관리자 콘솔 -->
+  <div id="admApp" class="adm-app hidden">
+    <aside class="adm-side">
+      <a href="#/" class="adm-logo"><span class="logo logo-sm on-dark"><span class="logo-mark"></span><span>GJ</span><span class="logo-accent">.INSIGHT</span></span><span class="adm-badge">ADMIN</span></a>
+      <nav class="adm-nav" aria-label="관리자 메뉴">
+        <p>운영</p>
+        <a href="#/" data-nav="dashboard"><i>📊</i>대시보드</a>
+        <a href="#/notices" data-nav="notices"><i>📋</i>공고 관리<span class="cnt js-pending-cnt"></span></a>
+        <a href="#/sources" data-nav="sources"><i>🛰</i>수집 관리</a>
+        <p>콘텐츠</p>
+        <a href="#/briefing" data-nav="briefing"><i>📰</i>브리핑 발행</a>
+        <a href="#/sns" data-nav="sns"><i>🖼</i>카드 이미지·SNS</a>
+        <p>분석·회원</p>
+        <a href="#/keywords" data-nav="keywords"><i>🔍</i>검색·사각지대</a>
+        <a href="#/users" data-nav="users"><i>👥</i>회원·알림</a>
+      </nav>
+      <a class="adm-site-link" href="index.html" target="_blank" rel="noopener">고객 사이트 보기 ↗</a>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-top">
+        <button class="adm-menu-btn js-adm-menu" aria-label="메뉴">☰</button>
+        <div class="adm-top-title">
+          <p class="adm-crumb" id="admCrumb"></p>
+          <h1 id="admTitle"></h1>
+        </div>
+        <div class="adm-user">
+          <span class="adm-today" id="admToday"></span>
+          <span>운영자 <b id="admName">admin</b></span>
+          <button class="btn btn-ghost btn-sm js-adm-logout">로그아웃</button>
+        </div>
+      </header>
+      <div id="admView" class="adm-view"></div>
+    </div>
+  </div>
+
+  <!-- 모달 (카드 이미지 미리보기 등) -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close js-modal-close" aria-label="닫기">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

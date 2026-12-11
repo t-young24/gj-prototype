@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GJ Insight · 광주 지원사업 한눈에</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 배경 리본 (색감) -->
+  <div class="ribbons" aria-hidden="true">
+    <span class="rb rb1"></span><span class="rb rb2"></span><span class="rb rb3"></span><span class="rb rb4"></span>
+  </div>
+
+  <!-- =========================== 메인(랜딩) =========================== -->
+  <section id="landing" class="view">
+    <header class="landing-top">
+      <a href="#/home" class="text-link">홈페이지</a>
+      <button class="icon-btn js-menu" aria-label="전체 메뉴">
+        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="profile-wrap">
+        <button class="avatar js-profile" aria-label="프로필">?</button>
+      </div>
+    </header>
+
+    <main class="landing-center">
+      <div class="pill-badge"><span class="dot"></span>광주 공공 지원사업, 한 곳에서</div>
+      <h1 class="logo logo-xl" aria-label="GJ Insight">
+        <span class="logo-mark"></span><span>GJ</span><span class="logo-accent">.INSIGHT</span>
+      </h1>
+
+      <form class="searchbar js-search-form" autocomplete="off">
+        <svg class="sb-icon" width="20" height="20" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" name="q" placeholder="예: 청년 창업, 월세 지원, 무료 교육, 소상공인" aria-label="공고 검색" />
+        <button type="submit" class="btn btn-primary btn-sm">검색</button>
+      </form>
+
+      <div class="quick-chips">
+        <button class="chip js-quick" data-q="창업">#청년창업</button>
+        <button class="chip js-quick" data-q="소상공인">#소상공인</button>
+        <button class="chip js-quick" data-q="교육">#무료교육</button>
+        <button class="chip js-quick" data-q="일자리">#일자리</button>
+      </div>
+
+      <p class="intro">
+        <b>GJ Insight</b>는 광주광역시와 유관기관 게시판에 흩어진 지원사업 공고를 모아<br class="br-pc" />
+        AI가 <u class="hl-purple">누가 · 무엇을 · 언제까지</u>로 정리해 주는 서비스예요.<br class="br-pc" />
+        긴 공고문을 읽지 않아도, 나에게 맞는 공고를 <u class="hl-peach">놓치지 않게</u> 도와드려요.
+      </p>
+
+      <div class="landing-actions">
+        <button class="btn btn-primary js-diag">3분 진단으로 내 공고 찾기 →</button>
+        <a href="#/briefing" class="btn btn-ghost">오늘의 브리핑 보기</a>
+      </div>
+    </main>
+
+    <footer class="landing-foot">
+      <span>대한민국 · 광주광역시</span>
+      <span class="muted">프로토타입 · 모든 공고는 예시 데이터입니다</span>
+    </footer>
+  </section>
+
+  <!-- =========================== 앱(홈페이지) =========================== -->
+  <section id="app" class="view hidden">
+    <header class="app-top">
+      <a href="#/" class="logo logo-sm" aria-label="처음으로"><span class="logo-mark"></span><span>GJ</span><span class="logo-accent">.INSIGHT</span></a>
+      <nav class="tabs">
+        <a href="#/home" data-tab="home">홈</a>
+        <a href="#/search" data-tab="search">공고 찾기</a>
+        <a href="#/briefing" data-tab="briefing">오늘의 브리핑</a>
+        <a href="#/my" data-tab="my">내 공고함</a>
+        <a href="#/trend" data-tab="trend">동향 분석</a>
+      </nav>
+      <div class="top-right">
+        <form class="mini-search js-search-form" autocomplete="off">
+          <input type="search" name="q" placeholder="공고 검색" aria-label="공고 검색" />
+        </form>
+        <button class="icon-btn js-menu" aria-label="전체 메뉴">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="profile-wrap">
+          <button class="avatar js-profile" aria-label="프로필">?</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- 홈 -->
+      <div id="page-home" class="page"></div>
+      <!-- 공고 찾기 -->
+      <div id="page-search" class="page"></div>
+      <!-- 오늘의 브리핑 -->
+      <div id="page-briefing" class="page"></div>
+      <!-- 내 공고함 -->
+      <div id="page-my" class="page"></div>
+      <!-- 동향 분석 -->
+      <div id="page-trend" class="page"></div>
+    </main>
+
+    <footer class="app-foot">
+      <span>© GJ Insight · 피날랩(Final Lab)</span>
+      <span class="muted">AI 요약은 참고용입니다. 신청 전 반드시 원문을 확인하세요.</span>
+    </footer>
+  </section>
+
+  <!-- =========================== 공통 레이어 =========================== -->
+  <!-- 프로필 드롭다운 -->
+  <div id="profileMenu" class="dropdown hidden"></div>
+
+  <!-- 햄버거 드로어 -->
+  <div id="drawerDim" class="dim hidden"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="logo logo-sm"><span class="logo-mark"></span><span>GJ</span><span class="logo-accent">.INSIGHT</span></span>
+      <button class="icon-btn js-drawer-close" aria-label="닫기">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#/">🔎 검색 메인</a>
+      <a href="#/home">🏠 홈</a>
+      <a href="#/search">📋 공고 찾기</a>
+      <a href="#/briefing">📰 오늘의 브리핑</a>
+      <a href="#/my">⭐ 내 공고함</a>
+      <a href="#/trend">📊 동향 분석</a>
+      <hr />
+      <button class="drawer-btn js-diag">🧭 3분 진단</button>
+      <button class="drawer-btn js-alert-setting">🔔 알림 설정</button>
+    </nav>
+    <p class="drawer-foot muted">프로토타입 v0.1 · 예시 데이터</p>
+  </aside>
+
+  <!-- 모달 -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close js-modal-close" aria-label="닫기">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

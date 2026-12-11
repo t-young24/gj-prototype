@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GJ Insight · 광주 지원사업 통합 안내</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 유틸 바 -->
+  <div class="util-bar">
+    <div class="wrap util-inner">
+      <span class="util-left">광주광역시 · 5개 구청 · 유관기관 지원사업 통합 안내</span>
+      <div class="util-links" id="utilLinks"></div>
+    </div>
+  </div>
+
+  <!-- 헤더 + 메가 메뉴 -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#/" class="logo logo-sm" aria-label="GJ Insight 홈"><span class="logo-mark"></span><span>GJ</span><span class="logo-accent">.INSIGHT</span></a>
+
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li data-sec="search">
+            <a href="#/search">공고 찾기</a>
+            <ul class="sub">
+              <li><a href="#/search">전체 공고</a></li>
+              <li><a href="#/search?status=urgent&sort=end">마감 임박 공고</a></li>
+              <li><a href="#/search?cat=창업">창업</a></li>
+              <li><a href="#/search?cat=기업지원">기업지원</a></li>
+              <li><a href="#/search?cat=일자리">일자리</a></li>
+              <li><a href="#/search?cat=생활·복지">생활·복지</a></li>
+              <li><a href="#/search?cat=교육·문화">교육·문화</a></li>
+            </ul>
+          </li>
+          <li data-sec="briefing">
+            <a href="#/briefing">오늘의 브리핑</a>
+            <ul class="sub">
+              <li><a href="#/briefing">오늘의 브리핑</a></li>
+              <li><a href="#/briefing?tab=archive">지난 브리핑</a></li>
+            </ul>
+          </li>
+          <li data-sec="diag">
+            <a href="#/diag">맞춤 찾기</a>
+            <ul class="sub">
+              <li><a href="#/diag">3분 맞춤 진단</a></li>
+              <li><a href="#/diag?tab=situation">상황별 공고</a></li>
+            </ul>
+          </li>
+          <li data-sec="my">
+            <a href="#/my">내 공고함</a>
+            <ul class="sub">
+              <li><a href="#/my">저장한 공고</a></li>
+              <li><a href="#/my?tab=profile">내 조건</a></li>
+              <li><a href="#/my?tab=alert">알림 설정</a></li>
+            </ul>
+          </li>
+          <li data-sec="trend">
+            <a href="#/trend">동향 분석</a>
+            <ul class="sub">
+              <li><a href="#/trend">공고 동향</a></li>
+              <li><a href="#/trend?tab=gap">정책 사각지대</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <form class="header-search js-search-form" autocomplete="off" role="search">
+        <input type="search" name="q" placeholder="공고 검색" aria-label="공고 검색" />
+        <button type="submit" aria-label="검색">
+          <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+
+      <button class="m-menu js-mmenu" aria-label="메뉴 열기">
+        <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="mega-bg" aria-hidden="true"></div>
+  </header>
+
+  <!-- 본문 (해시 라우팅으로 채워짐) -->
+  <main id="main" class="site-main"></main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="foot-top">
+      <div class="wrap foot-links">
+        <button data-toast="이용약관 (프로토타입)">이용약관</button>
+        <button data-toast="개인정보처리방침 (프로토타입)"><b>개인정보처리방침</b></button>
+        <button data-toast="이용안내 (프로토타입)">이용안내</button>
+        <button data-toast="오류 신고 접수 (프로토타입)">오류 신고</button>
+        <a href="admin.html" class="foot-admin">관리자</a>
+      </div>
+    </div>
+    <div class="wrap foot-info">
+      <div class="logo logo-sm on-dark"><span class="logo-mark"></span><span>GJ</span><span class="logo-accent">.INSIGHT</span></div>
+      <p>GJ Insight · 피날랩(Final Lab) &nbsp;|&nbsp; 광주광역시 지원사업 공고 통합 안내 서비스 (프로토타입)<br />
+        본 사이트의 모든 공고는 예시 데이터이며, AI 요약은 참고용입니다. 신청 전 반드시 공고 원문을 확인하세요.</p>
+      <p class="copy">© 2026 GJ Insight. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button class="to-top js-top" aria-label="맨 위로">TOP</button>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
