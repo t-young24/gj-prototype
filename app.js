@@ -360,6 +360,7 @@ function viewNotice(params, seg) {
         : `<span class="fit-em">🟢🟡⚪</span><div><b>나도 해당될까요?</b><small>신분·나이·지역 등 버튼 5개만 누르면 모든 공고에 해당 가능성을 표시해 드려요. 입력값은 이 기기에만 저장돼요.</small></div><a class="btn btn-soft btn-sm" href="#/diag">해당 체크하기</a>`}
     </div>
     <div class="view-tools">
+      <button class="btn btn-primary btn-sm" data-toast="기관 원문 페이지로 이동합니다 (프로토타입)">공고 원문 바로가기 ↗</button>
       <button class="btn btn-ghost btn-sm ${saved ? "is-on" : ""}" data-save="${n.id}">${saved ? "★ 관심 공고 저장됨" : "☆ 관심 공고 저장"}</button>
       <button class="btn btn-ghost btn-sm" data-ics="${n.id}">📅 캘린더에 추가</button>
       <button class="btn btn-ghost btn-sm" data-sharemodal="${n.id}">💬 공유하기</button>
@@ -373,6 +374,15 @@ function viewNotice(params, seg) {
       <p class="poster-note">공고 내용으로 자동 생성된 카드예요. 저장해서 단톡방이나 SNS에 공유해 보세요.</p>
     </aside>
     <div class="view-main">
+    <div class="attach">
+      <span class="at-label">📎 첨부 파일 <b>2</b></span>
+      <ul>
+        ${[["HWP", `${n.title} 공고문.hwp`, "182KB"], ["HWP", "신청서 및 제출 서류 양식.hwp", "64KB"]].map(([ext, name, size]) => `
+        <li><button type="button" data-toast="첨부 파일을 내려받습니다 (프로토타입)" title="${esc(name)} 내려받기">
+          <i class="ext ext-${ext.toLowerCase()}">${ext}</i><span class="at-name">${esc(name)}</span><small>${size}</small><span class="at-dl" aria-hidden="true">⬇</span>
+        </button></li>`).join("")}
+      </ul>
+    </div>
     <h3 class="h-tit">공고 개요</h3>
     <table class="info-table">
       <tbody>
@@ -414,17 +424,10 @@ function viewNotice(params, seg) {
     </div>
     ${state.user ? `<p class="notice-txt">✔ 체크한 서류는 같은 서류가 필요한 다른 공고에도 ‘준비함’으로 표시돼요. <a class="link" href="#/my?tab=docs">서류 준비 현황 →</a></p>`
       : `<p class="hint-login js-cl-hint hidden">💡 로그인하면 다음에 이어서 할 수 있어요. 지금 체크한 내용은 이 기기에만 남아요. <a class="link" href="#/login?next=${encodeURIComponent("notice/" + n.id)}">로그인</a></p>`}
-
-    <h3 class="h-tit">첨부 파일</h3>
-    <ul class="file-list">
-      <li><button data-toast="첨부 파일을 내려받습니다 (프로토타입)">📎 ${esc(n.title)} 공고문.hwp</button></li>
-      <li><button data-toast="첨부 파일을 내려받습니다 (프로토타입)">📎 신청서 및 제출 서류 양식.hwp</button></li>
-    </ul>
     </div>
     </div>
 
     <div class="view-btns">
-      <button class="btn btn-primary" data-toast="기관 원문 페이지로 이동합니다 (프로토타입)">공고 원문 바로가기 ↗</button>
       <a href="${back}" class="btn btn-ghost">목록</a>
     </div>
 

@@ -819,3 +819,18 @@ body.lb-open { overflow: hidden; }
   .bubble { max-width: 92%; }
 }
 @media print { .ask-box, .fit-bar { display: none !important; } }
+
+/* 공고 상세: 첨부 파일 (공고 개요 위) */
+.attach { display: flex; align-items: flex-start; gap: 14px; margin-top: 38px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fafafd; }
+.attach + .h-tit { margin-top: 30px; }
+.at-label { flex-shrink: 0; padding-top: 7px; font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.at-label b { color: var(--primary); }
+.attach ul { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.attach li button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 12px; background: #fff; border: 1px solid var(--line-2); border-radius: 8px; text-align: left; font-size: 14px; color: var(--ink); transition: .15s; }
+.attach li button:hover { border-color: var(--primary); color: var(--primary); }
+.ext { flex-shrink: 0; font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; color: #fff; background: #2b7bd6; border-radius: 4px; padding: 2px 6px; }
+.ext-pdf { background: #e5484d; }
+.at-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attach small { color: var(--muted); font-size: 12px; }
+.at-dl { color: var(--primary); font-weight: 700; }
+@media (max-width: 640px) { .attach { flex-direction: column; gap: 8px; } .at-label { padding-top: 0; } }
