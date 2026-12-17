@@ -1,0 +1,10 @@
+# API 키 파일은 절대 올리지 않음 (GitHub에는 Settings → Secrets 로 등록)
+.env
+*.env
+*.env.txt
+키*.txt
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+server/cron.log
