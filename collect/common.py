@@ -45,6 +45,38 @@ def load_keys():
 KEYS = load_keys()
 
 
+def key_forms():
+    """키 값과 주소에 들어갈 때 바뀌는 모양(%2B 등). 공개 기록에 찍히지 않게 가리는 데 씀."""
+    from urllib.parse import quote, quote_plus
+    forms = set()
+    for v in KEYS.values():
+        if len(v) >= 8:
+            forms |= {v, quote(v, safe=''), quote(v), quote_plus(v), quote(quote(v, safe=''), safe='')}
+    return sorted(forms, key=len, reverse=True)
+
+
+def mask(text):
+    for f in key_forms():
+        text = text.replace(f, '***')
+    return text
+
+
+class _Masked:
+    """print·오류 추적 출력에서 키를 *** 로 바꿈 (GitHub Actions 실행 기록은 공개)."""
+    def __init__(self, stream):
+        self._s = stream
+
+    def write(self, text):
+        return self._s.write(mask(text))
+
+    def __getattr__(self, name):
+        return getattr(self._s, name)
+
+
+sys.stderr.reconfigure(encoding='utf-8')
+sys.stdout, sys.stderr = _Masked(sys.stdout), _Masked(sys.stderr)
+
+
 def need(name):
     if name not in KEYS:
         raise RuntimeError(f'키 없음: {name} (.env에 등록)')
