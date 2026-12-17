@@ -1,0 +1,62 @@
+# GATHERO 데이터 자동 수집 — 매일 06:00(한국 시간)
+# 수집 코드·결과는 data 브랜치에만 있음. 이 파일은 main의 웹사이트 파일을 읽거나 바꾸지 않음.
+# API 키: Settings → Secrets and variables → Actions 에 등록 (값은 로그에 안 찍힘)
+name: GATHERO 데이터 자동 수집
+
+on:
+  schedule:
+    - cron: '0 21 * * *'   # UTC 21:00 = 한국 06:00
+  workflow_dispatch:        # Actions 탭에서 수동 실행 버튼
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gathero-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: data 브랜치 받기
+        uses: actions/checkout@v4
+        with:
+          ref: data
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 수집·정제 (S1~S5)
+        env:
+          TZ: Asia/Seoul
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          YOUTH_KEY: ${{ secrets.YOUTH_KEY }}
+          WORK24_KEY: ${{ secrets.WORK24_KEY }}
+          WORK24_BIZTRAIN_KEY: ${{ secrets.WORK24_BIZTRAIN_KEY }}
+          WORK24_CONSORT_KEY: ${{ secrets.WORK24_CONSORT_KEY }}
+          WORK24_JOBSKILL_KEY: ${{ secrets.WORK24_JOBSKILL_KEY }}
+          WORK24_SMALLGIANT_KEY: ${{ secrets.WORK24_SMALLGIANT_KEY }}
+          WORK24_JOBINFO_KEY: ${{ secrets.WORK24_JOBINFO_KEY }}
+          WORK24_CODE_KEY: ${{ secrets.WORK24_CODE_KEY }}
+          WORK24_DUTY_KEY: ${{ secrets.WORK24_DUTY_KEY }}
+          WORK24_TRAIN_KEY: ${{ secrets.WORK24_TRAIN_KEY }}
+          WORK24_WORKLEARN_KEY: ${{ secrets.WORK24_WORKLEARN_KEY }}
+        run: python run_all.py
+
+      - name: data 브랜치에 올리기 (data/ 폴더만)
+        if: always()
+        env:
+          TZ: Asia/Seoul
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "바뀐 데이터 없음"; exit 0; fi
+          git -c user.name="gathero-data" -c user.email="gathero-data@users.noreply.github.com" \
+              commit -q -m "데이터 갱신 $(date +%Y-%m-%d) (GitHub Actions)"
+          git push origin HEAD:data
