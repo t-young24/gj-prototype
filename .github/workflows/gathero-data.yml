@@ -34,6 +34,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: 수집·정제 (S1~S5)
+        continue-on-error: true   # 실패한 스테이지는 어제 파일 유지, 나머지는 올림
         env:
           TZ: Asia/Seoul
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
@@ -50,8 +51,25 @@ jobs:
           WORK24_WORKLEARN_KEY: ${{ secrets.WORK24_WORKLEARN_KEY }}
         run: python run_all.py
 
+      - name: 키 검사 (data/ 안에 키가 있으면 업로드 중단)
+        id: keycheck
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          YOUTH_KEY: ${{ secrets.YOUTH_KEY }}
+          WORK24_KEY: ${{ secrets.WORK24_KEY }}
+          WORK24_BIZTRAIN_KEY: ${{ secrets.WORK24_BIZTRAIN_KEY }}
+          WORK24_CONSORT_KEY: ${{ secrets.WORK24_CONSORT_KEY }}
+          WORK24_JOBSKILL_KEY: ${{ secrets.WORK24_JOBSKILL_KEY }}
+          WORK24_SMALLGIANT_KEY: ${{ secrets.WORK24_SMALLGIANT_KEY }}
+          WORK24_JOBINFO_KEY: ${{ secrets.WORK24_JOBINFO_KEY }}
+          WORK24_CODE_KEY: ${{ secrets.WORK24_CODE_KEY }}
+          WORK24_DUTY_KEY: ${{ secrets.WORK24_DUTY_KEY }}
+          WORK24_TRAIN_KEY: ${{ secrets.WORK24_TRAIN_KEY }}
+          WORK24_WORKLEARN_KEY: ${{ secrets.WORK24_WORKLEARN_KEY }}
+        run: python collect/key_check.py
+
       - name: data 브랜치에 올리기 (data/ 폴더만)
-        if: always()
+        if: steps.keycheck.outcome == 'success'
         env:
           TZ: Asia/Seoul
         run: |
