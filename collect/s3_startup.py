@@ -5,6 +5,7 @@
 """
 import os, html, time
 import pandas as pd
+import requests
 from pyproj import Transformer
 from common import TODAY, get, need, ymd, set_status, frame, is_jeonnam, is_other_gwangju
 
@@ -47,9 +48,12 @@ LIC = 'https://apis.data.go.kr/1741000/rest_cafes/info'
 TM5174 = '+proj=tmerc +lat_0=38 +lon_0=127.0028902777778 +k=1 +x_0=200000 +y_0=500000 +ellps=bessel +units=m +no_defs +towgs84=-115.80,474.99,674.11,1.16,-2.31,-1.63,6.43'
 
 
-def _lic(cond, page, n=1000):
+SESSION = requests.Session()                                   # 연결 재사용 → 해외 서버에서 매번 새 암호화 연결 맺지 않음
+
+
+def _lic(cond, page, n=100):                                   # API가 한 번에 최대 100건만 줌
     js = get(LIC, {'serviceKey': need('DATA_GO_KR_KEY'), 'pageNo': page, 'numOfRows': n, 'returnType': 'json', **cond},
-             tries=5, timeout=(20, 120))                       # 해외 서버(Actions)에서 응답 느림 → 재시도·대기 늘림
+             tries=6, timeout=(20, 120), session=SESSION, wait=10)   # 해외 서버(Actions)에서 연결 끊김 → 재시도 간격 10·20·30…초
     b = js['response']['body']
     return b.get('totalCount', 0), (b.get('items') or {}).get('item') or []
 

@@ -83,7 +83,7 @@ def need(name):
     return KEYS[name]
 
 
-def get(url, params=None, tries=3, timeout=60, as_json=True, session=None):
+def get(url, params=None, tries=3, timeout=60, as_json=True, session=None, wait=3):
     s = session or requests
     for i in range(tries):
         try:
@@ -93,7 +93,7 @@ def get(url, params=None, tries=3, timeout=60, as_json=True, session=None):
         except Exception:
             if i == tries - 1:
                 raise
-            time.sleep(3 * (i + 1))
+            time.sleep(wait * (i + 1))
 
 
 JEONNAM = r'전남|도내|목포|여수|순천|나주|광양|담양|곡성|구례|고흥|보성|화순|장흥|강진|해남|영암|무안|함평|영광|장성|완도|진도|신안'
