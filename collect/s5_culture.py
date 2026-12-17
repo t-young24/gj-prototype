@@ -50,14 +50,14 @@ def gwangsan_calendar(first=False):
 
 def tour_festivals():
     """한국관광공사 TourAPI 행사정보 (실시간 축제·행사). data.go.kr '한국관광공사_국문 관광정보 서비스_GW' 활용신청 필요.
-    areaCode 5 = 광주 (통합특별시 출범 후 코드가 바뀌면 첫 응답에서 확인)."""
+    통합특별시 출범 후 옛 areaCode 5(광주)는 0건 → 법정동 코드 lDongRegnCd 12(전남광주통합특별시)로 받고 광주 5개 구만 남김 (12/17 확인)."""
     if 'DATA_GO_KR_KEY' not in KEYS:
         return None
     rows, page = [], 1
     while True:
         js = get('https://apis.data.go.kr/B551011/KorService2/searchFestival2', {
             'serviceKey': KEYS['DATA_GO_KR_KEY'], 'MobileOS': 'ETC', 'MobileApp': 'GATHERO', '_type': 'json',
-            'eventStartDate': config.PERIODS['s5'][0].replace('-', ''), 'areaCode': '5', 'numOfRows': 100, 'pageNo': page}, tries=1)
+            'eventStartDate': config.PERIODS['s5'][0].replace('-', ''), 'lDongRegnCd': '12', 'numOfRows': 100, 'pageNo': page}, tries=1)
         body = js['response']['body']
         items = (body.get('items') or {}).get('item') or [] if isinstance(body.get('items'), dict) else []
         rows += items
@@ -65,6 +65,8 @@ def tour_festivals():
             break
         page += 1
     t = pd.DataFrame(rows)
+    if not t.empty:   # 주소 둘째 칸이 광주 5개 구인 것만 (전남 시·군 제외)
+        t = t[t['addr1'].str.split().str[1].isin(['동구', '서구', '남구', '북구', '광산구'])]
     if t.empty:
         return None
     return pd.DataFrame({'source': '한국관광공사 축제', 'title': t['title'], 's': ymd(t['eventstartdate']), 'e': ymd(t['eventenddate']),

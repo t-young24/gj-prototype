@@ -60249,6 +60249,23 @@
    "장소": "분청사기전시실",
    "무료": "False",
    "기관규모": "소규모"
+  },
+  {
+   "id": "culture_203750216765",
+   "source": "한국관광공사 축제",
+   "title": "ACC 윈터 페스타",
+   "org": "한국관광공사 축제",
+   "category": "축제·행사",
+   "region_gu": "동구",
+   "period_start": "2026-12-18",
+   "period_end": "2026-12-27",
+   "status": "예정",
+   "target": "",
+   "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=4271041",
+   "collected_at": "2026-12-17",
+   "장소": "전남광주통합특별시 동구 문화전당로 38 (광산동)",
+   "무료": "False",
+   "기관규모": "대형"
   }
  ],
  "S3_카페_연도별_개업폐업": [
