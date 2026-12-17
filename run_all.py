@@ -68,11 +68,16 @@ def main(which):
             game.to_csv(lp, index=False, encoding='utf-8-sig')
             arc = merge_archive(ap, df, key)
             arc.to_csv(ap, index=False, encoding='utf-8-sig')
+            note = ''
             if hasattr(mod, 'extras'):
-                mod.extras(LATEST)
+                try:
+                    mod.extras(LATEST)
+                except Exception as e:                       # 부가 자료 실패는 본 공고까지 실패로 치지 않음
+                    traceback.print_exc()
+                    note = f' (부가자료 실패({type(e).__name__}) — 부가자료만 어제 파일 유지)'
             new = set(game['id'])
             log.append({'날짜': TODAY.date(), '스테이지': name, '게임용': len(game), '보관': len(arc),
-                        '신규': len(new - old_ids), '빠짐(마감 등)': len(old_ids - new), '결과': '성공',
+                        '신규': len(new - old_ids), '빠짐(마감 등)': len(old_ids - new), '결과': '성공' + note,
                         '초': round(time.time() - t0)})
             ok_any = True
             print(f'[{name}] 게임용 {len(game)} · 보관 {len(arc)} (신규 {log[-1]["신규"]}, 빠짐 {log[-1]["빠짐(마감 등)"]})', flush=True)

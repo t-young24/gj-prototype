@@ -48,7 +48,8 @@ TM5174 = '+proj=tmerc +lat_0=38 +lon_0=127.0028902777778 +k=1 +x_0=200000 +y_0=5
 
 
 def _lic(cond, page, n=1000):
-    js = get(LIC, {'serviceKey': need('DATA_GO_KR_KEY'), 'pageNo': page, 'numOfRows': n, 'returnType': 'json', **cond})
+    js = get(LIC, {'serviceKey': need('DATA_GO_KR_KEY'), 'pageNo': page, 'numOfRows': n, 'returnType': 'json', **cond},
+             tries=5, timeout=(20, 120))                       # 해외 서버(Actions)에서 응답 느림 → 재시도·대기 늘림
     b = js['response']['body']
     return b.get('totalCount', 0), (b.get('items') or {}).get('item') or []
 
