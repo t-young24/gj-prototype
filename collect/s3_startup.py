@@ -23,11 +23,13 @@ def kstartup(full=True):
         if isinstance(items, dict):
             items = items.get('item') or []
         rows += items
-        total = js.get('totalCount') or js.get('matchCount') or 0
+        total = js.get('matchCount') or js.get('totalCount') or 0          # 조건 걸면 matchCount가 실제 건수
         if not items or len(rows) >= total:
             break
         page += 1
         time.sleep(0.3)
+    if not rows:                                                       # 12/18 Actions에서 빈 응답 → 빈 표로 KeyError
+        raise RuntimeError('K-Startup 0건 (API 일시 빈 응답 추정)')
     d = pd.DataFrame(rows).drop_duplicates('pbanc_sn')
     print(f'  K-Startup 전국 {"전체" if full else "모집중"}: {len(d)}건')
     d = d.apply(lambda c: c.map(lambda v: html.unescape(v) if isinstance(v, str) else v))

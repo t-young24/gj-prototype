@@ -50,6 +50,18 @@ def merge_archive(path, today_df, key):
     return both[in_period(both, key)]
 
 
+def run_extras(mod):
+    """부가 자료 (S3 카페 인허가 등). 실패는 본 공고까지 실패로 치지 않음."""
+    if not hasattr(mod, 'extras'):
+        return ''
+    try:
+        mod.extras(LATEST)
+        return ' (부가자료 성공)'
+    except Exception as e:
+        traceback.print_exc()
+        return f' (부가자료 실패({type(e).__name__}) — 부가자료만 어제 파일 유지)'
+
+
 def main(which):
     for d in (LATEST, ARCHIVE):
         os.makedirs(d, exist_ok=True)
@@ -68,13 +80,7 @@ def main(which):
             game.to_csv(lp, index=False, encoding='utf-8-sig')
             arc = merge_archive(ap, df, key)
             arc.to_csv(ap, index=False, encoding='utf-8-sig')
-            note = ''
-            if hasattr(mod, 'extras'):
-                try:
-                    mod.extras(LATEST)
-                except Exception as e:                       # 부가 자료 실패는 본 공고까지 실패로 치지 않음
-                    traceback.print_exc()
-                    note = f' (부가자료 실패({type(e).__name__}) — 부가자료만 어제 파일 유지)'
+            note = run_extras(mod)
             new = set(game['id'])
             log.append({'날짜': TODAY.date(), '스테이지': name, '게임용': len(game), '보관': len(arc),
                         '신규': len(new - old_ids), '빠짐(마감 등)': len(old_ids - new), '결과': '성공' + note,
@@ -83,8 +89,9 @@ def main(which):
             print(f'[{name}] 게임용 {len(game)} · 보관 {len(arc)} (신규 {log[-1]["신규"]}, 빠짐 {log[-1]["빠짐(마감 등)"]})', flush=True)
         except Exception as e:
             traceback.print_exc()
+            note = run_extras(mod)                           # 본 공고가 실패해도 부가 자료는 따로 시도
             log.append({'날짜': TODAY.date(), '스테이지': name, '게임용': len(old_ids), '보관': '', '신규': 0,
-                        '빠짐(마감 등)': 0, '결과': f'실패({type(e).__name__}) — 어제 파일 유지', '초': round(time.time() - t0)})
+                        '빠짐(마감 등)': 0, '결과': f'실패({type(e).__name__}) — 어제 파일 유지' + note, '초': round(time.time() - t0)})
     logp = os.path.join(ROOT, 'data', 'run_log.csv')
     pd.DataFrame(log).to_csv(logp, mode='a', header=not os.path.exists(logp), index=False, encoding='utf-8-sig')
     if qa:
